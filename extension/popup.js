@@ -13,7 +13,7 @@ async function probe(){
   frameResults=await chrome.scripting.executeScript({target:{tabId,allFrames:true},world:'MAIN',func:()=>{
     const hasList=!!document.querySelector('[data-testid="conversation-list-sidebar"]');
     const api=window.__bettergravityRemote;
-    try{const st=api?.status?api.status():{phase:'not-injected',hasList,hasSidebar:false,frameOrigin:location.origin};st.hasAux=!!window.__agAuxiliaryChatLoaded;return st;}
+    try{const st=api?.status?api.status():{phase:'not-injected',hasList,hasSidebar:false,frameOrigin:location.origin};return st;}
     catch(e){return {phase:'failed',hasList,issues:[{where:'status',message:String(e.message)}]};}
   }});
   const chosen=chooseRemoteResult(frameResults);
@@ -23,9 +23,8 @@ async function probe(){
 }
 async function command(action='status',value){
   let state=await probe();
-  if(state.hasList && (!state.version || !state.hasAux)){
-    const filesToInject = !state.version ? ['remote.js','auxiliary-chat.js'] : ['auxiliary-chat.js'];
-    await chrome.scripting.executeScript({target:{tabId,frameIds:[selectedFrameId]},world:'MAIN',files:filesToInject});
+  if(state.hasList && !state.version){
+    await chrome.scripting.executeScript({target:{tabId,frameIds:[selectedFrameId]},world:'MAIN',files:['remote.js']});
     state=await probe();
   }
   if(action==='status')return state;

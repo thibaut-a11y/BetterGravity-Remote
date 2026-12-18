@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "BetterGravity Remote — Gemini App",
-  "version": "0.4.12",
+  "version": "0.4.15",
   "minimum_chrome_version": "111",
-  "description": "Portage du véritable module Gemini App de BetterGravity pour Antigravity Remote. Non officiel. Inclut le Chat Auxiliaire, LaTeX, verrouillage sidebar et bandeau supérieur transparent.",
+  "description": "Portage du véritable module Gemini App de BetterGravity pour Antigravity Remote. Non officiel. Inclut LaTeX, verrouillage sidebar et bandeau supérieur transparent.",
   "icons": {
     "128": "icon.png"
   },
@@ -34,8 +34,7 @@
       "world": "MAIN",
       "run_at": "document_start",
       "js": [
-        "remote.js",
-        "auxiliary-chat.js"
+        "remote.js"
       ]
     }
   ]
