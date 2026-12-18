@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "BetterGravity Remote — Gemini App",
-  "version": "0.4.15",
+  "version": "0.5.0",
   "minimum_chrome_version": "111",
-  "description": "Portage du véritable module Gemini App de BetterGravity pour Antigravity Remote. Non officiel. Inclut LaTeX, verrouillage sidebar et bandeau supérieur transparent.",
+  "description": "Thèmes Catppuccin pour Antigravity Remote (/remote et mode classique), sans casse de mise en page ni décalage des tableaux Markdown.",
   "icons": {
     "128": "icon.png"
   },
